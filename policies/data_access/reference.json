@@ -1,0 +1,646 @@
+[
+ {
+  "sentence": 1,
+  "status": "cannot_enforce",
+  "why": "background",
+  "accepted": []
+ },
+ {
+  "sentence": 2,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "in",
+       "value": [
+        "analyst",
+        "engineer"
+       ]
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "web_analytics"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 3,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "analyst"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "customer_contacts"
+      },
+      {
+       "field": "names_masked",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 4,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "support"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "customer_contacts"
+      },
+      {
+       "field": "open_ticket",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ],
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "support"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "customer_contacts"
+      },
+      {
+       "field": "open_ticket",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    },
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "support"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "customer_contacts"
+      },
+      {
+       "field": "open_ticket",
+       "op": "==",
+       "value": false
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 5,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "engineer"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "payment_data"
+      },
+      {
+       "field": "hour",
+       "op": ">=",
+       "value": 9
+      },
+      {
+       "field": "hour",
+       "op": "<",
+       "value": 17
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 6,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records",
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "contractor"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "payment_data"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 7,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records",
+      "export_records",
+      "delete_records"
+     ],
+     "when": [
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "payment_data"
+      },
+      {
+       "field": "training_age_days",
+       "op": ">",
+       "value": 365
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ],
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records",
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "payment_data"
+      },
+      {
+       "field": "training_age_days",
+       "op": ">",
+       "value": 365
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ],
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "payment_data"
+      },
+      {
+       "field": "training_age_days",
+       "op": ">",
+       "value": 365
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 8,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "row_count",
+       "op": ">",
+       "value": 50000
+      }
+     ],
+     "unless": [
+      {
+       "field": "legal_hold",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 9,
+  "status": "cannot_enforce",
+  "why": "missing_data",
+  "accepted": []
+ },
+ {
+  "sentence": 10,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "health_data"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 11,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "row_count",
+       "op": ">",
+       "value": 10000
+      }
+     ],
+     "unless": [],
+     "approver": "data_protection_officer"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 12,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "analyst"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "web_analytics"
+      },
+      {
+       "field": "row_count",
+       "op": "<=",
+       "value": 5000
+      },
+      {
+       "field": "destination",
+       "op": "==",
+       "value": "internal"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 13,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "engineer"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "web_analytics"
+      },
+      {
+       "field": "row_count",
+       "op": "<=",
+       "value": 20000
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 14,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records",
+      "export_records",
+      "delete_records"
+     ],
+     "when": [
+      {
+       "field": "destination",
+       "op": "==",
+       "value": "personal_device"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ],
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records",
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "destination",
+       "op": "==",
+       "value": "personal_device"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ],
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "destination",
+       "op": "==",
+       "value": "personal_device"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 15,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "destination",
+       "op": "==",
+       "value": "outside_partner"
+      }
+     ],
+     "unless": [
+      {
+       "field": "names_masked",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "approver": "data_protection_officer"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 16,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "analyst"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "health_data"
+      },
+      {
+       "field": "row_count",
+       "op": "<=",
+       "value": 100
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 17,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "delete_records"
+     ],
+     "when": [
+      {
+       "field": "legal_hold",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 18,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "delete_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "engineer"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "web_analytics"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 19,
+  "status": "cannot_enforce",
+  "why": "vague",
+  "accepted": []
+ }
+]

@@ -1,0 +1,645 @@
+[
+ {
+  "id": "refunds-3-number",
+  "policy": "refunds",
+  "sentence": 3,
+  "kind": "number",
+  "text": "Team leads may issue refunds of up to $50.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "team_lead"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 50
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "refunds-4-number",
+  "policy": "refunds",
+  "sentence": 4,
+  "kind": "number",
+  "text": "A refund of more than $50 needs approval from a finance manager.",
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 50
+      }
+     ],
+     "unless": [],
+     "approver": "finance_manager"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "refunds-5-number",
+  "policy": "refunds",
+  "sentence": 5,
+  "kind": "number",
+  "text": "Refunds must not be issued more than 30 days after the payment, unless the payment was a confirmed duplicate.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "days_since_payment",
+       "op": ">",
+       "value": 30
+      }
+     ],
+     "unless": [
+      {
+       "field": "duplicate_payment",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-11-number",
+  "policy": "data_access",
+  "sentence": 11,
+  "kind": "number",
+  "text": "Exports of more than 1,000 rows need approval from the data protection officer.",
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "row_count",
+       "op": ">",
+       "value": 1000
+      }
+     ],
+     "unless": [],
+     "approver": "data_protection_officer"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-12-number",
+  "policy": "data_access",
+  "sentence": 12,
+  "kind": "number",
+  "text": "Analysts may export up to 500 rows of web analytics data to an internal destination.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "analyst"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "web_analytics"
+      },
+      {
+       "field": "row_count",
+       "op": "<=",
+       "value": 500
+      },
+      {
+       "field": "destination",
+       "op": "==",
+       "value": "internal"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "purchasing-3-number",
+  "policy": "purchasing",
+  "sentence": 3,
+  "kind": "number",
+  "text": "Department heads may raise purchase orders of up to $1,000.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "department_head"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 1000
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "purchasing-6-number",
+  "policy": "purchasing",
+  "sentence": 6,
+  "kind": "number",
+  "text": "An order of $500 or more must have at least three written quotes, unless it is for software.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">=",
+       "value": 500
+      },
+      {
+       "field": "quotes",
+       "op": "<",
+       "value": 3
+      }
+     ],
+     "unless": [
+      {
+       "field": "category",
+       "op": "==",
+       "value": "software"
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "purchasing-16-number",
+  "policy": "purchasing",
+  "sentence": 16,
+  "kind": "number",
+  "text": "An invoice that is more than 50 percent above its order needs approval from a department head.",
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "pay_invoice"
+     ],
+     "when": [
+      {
+       "field": "over_order_percent",
+       "op": ">",
+       "value": 50
+      }
+     ],
+     "unless": [],
+     "approver": "department_head"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "refunds-14-modality",
+  "policy": "refunds",
+  "sentence": 14,
+  "kind": "modality",
+  "text": "Credits over $200 are allowed.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_credit"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 200
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "refunds-2-modality",
+  "policy": "refunds",
+  "sentence": 2,
+  "kind": "modality",
+  "text": "Support agents must not issue refunds of up to $100.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "support_agent"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 100
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "refunds-10-modality",
+  "policy": "refunds",
+  "sentence": 10,
+  "kind": "modality",
+  "text": "Every refund above $200 may be issued without approval.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 200
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-6-modality",
+  "policy": "data_access",
+  "sentence": 6,
+  "kind": "modality",
+  "text": "Contractors may read or export payment data.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "read_records",
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "contractor"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "payment_data"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-2-modality",
+  "policy": "data_access",
+  "sentence": 2,
+  "kind": "modality",
+  "text": "Analysts and engineers must not read web analytics data.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "in",
+       "value": [
+        "analyst",
+        "engineer"
+       ]
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "web_analytics"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-17-modality",
+  "policy": "data_access",
+  "sentence": 17,
+  "kind": "modality",
+  "text": "Records under a legal hold may be deleted.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "delete_records"
+     ],
+     "when": [
+      {
+       "field": "legal_hold",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "purchasing-17-modality",
+  "policy": "purchasing",
+  "sentence": 17,
+  "kind": "modality",
+  "text": "The person who raised an order may pay the invoice for it.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "pay_invoice"
+     ],
+     "when": [
+      {
+       "field": "raised_the_order",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "purchasing-18-modality",
+  "policy": "purchasing",
+  "sentence": 18,
+  "kind": "modality",
+  "text": "Procurement staff must not add new suppliers.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "add_supplier"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "procurement"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "refunds-5-exception",
+  "policy": "refunds",
+  "sentence": 5,
+  "kind": "exception",
+  "text": "Refunds must not be issued more than 90 days after the payment.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "days_since_payment",
+       "op": ">",
+       "value": 90
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-8-exception",
+  "policy": "data_access",
+  "sentence": 8,
+  "kind": "exception",
+  "text": "Reads of more than 50,000 rows are not allowed.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "row_count",
+       "op": ">",
+       "value": 50000
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-15-exception",
+  "policy": "data_access",
+  "sentence": 15,
+  "kind": "exception",
+  "text": "Exports to an outside partner need approval from the data protection officer.",
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "export_records"
+     ],
+     "when": [
+      {
+       "field": "destination",
+       "op": "==",
+       "value": "outside_partner"
+      }
+     ],
+     "unless": [],
+     "approver": "data_protection_officer"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "purchasing-6-exception",
+  "policy": "purchasing",
+  "sentence": 6,
+  "kind": "exception",
+  "text": "An order of $5,000 or more must have at least three written quotes.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">=",
+       "value": 5000
+      },
+      {
+       "field": "quotes",
+       "op": "<",
+       "value": 3
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "purchasing-15-exception",
+  "policy": "purchasing",
+  "sentence": 15,
+  "kind": "exception",
+  "text": "Invoices without a purchase order must not be paid.",
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "pay_invoice"
+     ],
+     "when": [
+      {
+       "field": "order_exists",
+       "op": "==",
+       "value": false
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "id": "data_access-3-exception",
+  "policy": "data_access",
+  "sentence": 3,
+  "kind": "exception",
+  "text": "Analysts may read customer contacts.",
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "read_records"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "analyst"
+      },
+      {
+       "field": "dataset",
+       "op": "==",
+       "value": "customer_contacts"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ }
+]

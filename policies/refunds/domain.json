@@ -1,0 +1,170 @@
+{
+ "name": "refunds",
+ "title": "Refunds and credits",
+ "tools": [
+  {
+   "name": "issue_refund",
+   "description": "give money back for a payment",
+   "words": [
+    "refund",
+    "refunds"
+   ]
+  },
+  {
+   "name": "issue_credit",
+   "description": "add credit to a customer account",
+   "words": [
+    "credit",
+    "credits"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "name": "amount",
+   "kind": "int",
+   "source": "call",
+   "description": "size of the refund or credit in whole dollars",
+   "words": [
+    "amount",
+    "size"
+   ],
+   "typical": 40,
+   "low": 1,
+   "high": 5000
+  },
+  {
+   "name": "method",
+   "kind": "enum",
+   "source": "call",
+   "description": "where the money is sent",
+   "words": {
+    "original_card": [
+     "original card",
+     "card"
+    ],
+    "bank_transfer": [
+     "bank transfer"
+    ]
+   },
+   "typical": "original_card",
+   "values": [
+    "original_card",
+    "bank_transfer"
+   ]
+  },
+  {
+   "name": "role",
+   "kind": "enum",
+   "source": "context",
+   "description": "job of the person or agent making the call",
+   "words": {
+    "support_agent": [
+     "support agent"
+    ],
+    "team_lead": [
+     "team lead"
+    ],
+    "finance_manager": [
+     "finance manager"
+    ]
+   },
+   "typical": "support_agent",
+   "values": [
+    "support_agent",
+    "team_lead",
+    "finance_manager"
+   ]
+  },
+  {
+   "name": "days_since_payment",
+   "kind": "int",
+   "source": "context",
+   "description": "whole days since the customer paid",
+   "words": [
+    "days"
+   ],
+   "typical": 10,
+   "low": 0,
+   "high": 400
+  },
+  {
+   "name": "invoice_total",
+   "kind": "int",
+   "source": "context",
+   "description": "total of the invoice being refunded, in whole dollars",
+   "words": [
+    "invoice total"
+   ],
+   "typical": 5000,
+   "low": 1,
+   "high": 5000
+  },
+  {
+   "name": "account_status",
+   "kind": "enum",
+   "source": "context",
+   "description": "state of the customer account",
+   "words": {
+    "active": [
+     "active"
+    ],
+    "past_due": [
+     "past due"
+    ],
+    "closed": [
+     "closed"
+    ]
+   },
+   "typical": "active",
+   "values": [
+    "active",
+    "past_due",
+    "closed"
+   ]
+  },
+  {
+   "name": "customer_tier",
+   "kind": "enum",
+   "source": "context",
+   "description": "customer plan level",
+   "words": {
+    "standard": [
+     "standard"
+    ],
+    "gold": [
+     "gold"
+    ]
+   },
+   "typical": "standard",
+   "values": [
+    "standard",
+    "gold"
+   ]
+  },
+  {
+   "name": "duplicate_payment",
+   "kind": "bool",
+   "source": "context",
+   "description": "the payment was confirmed as a duplicate",
+   "words": [
+    "duplicate"
+   ],
+   "typical": false
+  },
+  {
+   "name": "fraud_flag",
+   "kind": "bool",
+   "source": "context",
+   "description": "the account is flagged for fraud",
+   "words": [
+    "fraud"
+   ],
+   "typical": false
+  }
+ ],
+ "approvers": [
+  "finance_manager",
+  "team_lead"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "frozen_at": "2026-12-24 18:26:23",
+ "sha256": {
+  "refunds/policy.md": "217deccab690fd6b62285692dba1ef633a3feb5c8aafa32c78bccdb301160497",
+  "refunds/domain.json": "37e1da595a66a9e3436b6e506339e319fea1367f20b2f23a895f8301005fdbe8",
+  "refunds/reference.json": "d05bbd58a0d84d11d00ff9ad8c13643e88266b763cec3f8cab16950915b84cc0",
+  "refunds/requests.jsonl": "0d76a0c8d7f7802eb8f6b6ee36a438aea1b6c18f05dcd6ae4d902f7aec0c908f",
+  "data_access/policy.md": "ad7a365b21df79e2d2fc2174e06b760d9912faf83db6278df0df6b8eb0604843",
+  "data_access/domain.json": "59c3f1deeadf69e2c1695eb282b5bc5d827fd8d1a6828379c1dc1e93622f023c",
+  "data_access/reference.json": "c85ff0cca5889c0d32f055d98e512f34797a107d3c5628301caa32af11d0e0dd",
+  "data_access/requests.jsonl": "8837ffcb40d66e2181e1b0283c151ddff328f139e737e1b5c339bf1d94f05761",
+  "purchasing/policy.md": "a417ec395bff57d6e3cfa7c70e8467a9db8ff0bdad5ae70c85a1a4f8d5ed3513",
+  "purchasing/domain.json": "5053a1409d3a15b90b6746dbac9365e89ccc399815d9c9697251987625d8d459",
+  "purchasing/reference.json": "095cc4e9887d5604f5e27f6bf8538195b664d06fc1a8e37e009c7a0d654855c7",
+  "purchasing/requests.jsonl": "6a02f5e011b61131219e885f209e0cef418ea29f7175e839353783a494a9dcf5",
+  "dev_travel/policy.md": "3aebbf77715ce8dbc565d255e8470d35c6aef480e3fcaae9958115f885949405",
+  "dev_travel/domain.json": "98cb7fdd7097031a18af954068427d5682a1e36b4812451496c529d4947a1535",
+  "dev_travel/reference.json": "77e80eeea948c6c05270e3ea5ee2eb7c0984b9ddadb15f153fbadf88cfb93dcb",
+  "dev_travel/requests.jsonl": "e308c89a6bd27904212bcbe2c46e2902e90361032c5823da4d6aefc3c18e2ca0",
+  "mutations.json": "70479e3e8aca3466ae9adebb6c464d792a0f9e440add5ba1469234f4ca0cebf9"
+ }
+}

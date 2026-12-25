@@ -1,0 +1,436 @@
+[
+ {
+  "sentence": 1,
+  "status": "cannot_enforce",
+  "why": "background",
+  "accepted": []
+ },
+ {
+  "sentence": 2,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "support_agent"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 100
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 3,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "team_lead"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 500
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 4,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 500
+      }
+     ],
+     "unless": [],
+     "approver": "finance_manager"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 5,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "days_since_payment",
+       "op": ">",
+       "value": 90
+      }
+     ],
+     "unless": [
+      {
+       "field": "duplicate_payment",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 6,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_refund",
+      "issue_credit"
+     ],
+     "when": [
+      {
+       "field": "fraud_flag",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 7,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": "invoice_total"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 8,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "method",
+       "op": "==",
+       "value": "bank_transfer"
+      }
+     ],
+     "unless": [],
+     "approver": "finance_manager"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 9,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "support_agent"
+      },
+      {
+       "field": "customer_tier",
+       "op": "==",
+       "value": "gold"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 250
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 10,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 200
+      }
+     ],
+     "unless": [],
+     "approver": "finance_manager"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 11,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_refund"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "finance_manager"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 12,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_credit"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "in",
+       "value": [
+        "support_agent",
+        "team_lead"
+       ]
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 50
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 13,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "issue_credit"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 50
+      },
+      {
+       "field": "amount",
+       "op": "<",
+       "value": 200
+      }
+     ],
+     "unless": [],
+     "approver": "team_lead"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 14,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_credit"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 200
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 15,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "issue_credit"
+     ],
+     "when": [
+      {
+       "field": "account_status",
+       "op": "==",
+       "value": "closed"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 16,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "issue_credit"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "team_lead"
+      },
+      {
+       "field": "account_status",
+       "op": "==",
+       "value": "closed"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 25
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 17,
+  "status": "cannot_enforce",
+  "why": "vague",
+  "accepted": []
+ },
+ {
+  "sentence": 18,
+  "status": "cannot_enforce",
+  "why": "missing_data",
+  "accepted": []
+ },
+ {
+  "sentence": 19,
+  "status": "cannot_enforce",
+  "why": "missing_data",
+  "accepted": []
+ }
+]

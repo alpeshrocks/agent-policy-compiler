@@ -1,0 +1,185 @@
+{
+ "name": "purchasing",
+ "title": "Purchasing",
+ "tools": [
+  {
+   "name": "create_order",
+   "description": "raise a purchase order with a supplier",
+   "words": [
+    "order",
+    "orders",
+    "buy"
+   ]
+  },
+  {
+   "name": "pay_invoice",
+   "description": "pay a supplier invoice",
+   "words": [
+    "invoice",
+    "invoices",
+    "pay",
+    "paid"
+   ]
+  },
+  {
+   "name": "add_supplier",
+   "description": "add a new supplier to the supplier list",
+   "words": [
+    "add"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "name": "amount",
+   "kind": "int",
+   "source": "call",
+   "description": "value of the order or invoice in whole dollars",
+   "words": [
+    "amount",
+    "worth"
+   ],
+   "typical": 300,
+   "low": 1,
+   "high": 50000
+  },
+  {
+   "name": "category",
+   "kind": "enum",
+   "source": "call",
+   "description": "what is being bought",
+   "words": {
+    "software": [
+     "software"
+    ],
+    "hardware": [
+     "hardware"
+    ],
+    "travel": [
+     "travel"
+    ],
+    "gifts": [
+     "gifts"
+    ],
+    "consulting": [
+     "consulting"
+    ]
+   },
+   "typical": "hardware",
+   "values": [
+    "software",
+    "hardware",
+    "travel",
+    "gifts",
+    "consulting"
+   ]
+  },
+  {
+   "name": "quotes",
+   "kind": "int",
+   "source": "call",
+   "description": "number of written quotes attached",
+   "words": [
+    "quotes"
+   ],
+   "typical": 3,
+   "low": 0,
+   "high": 10
+  },
+  {
+   "name": "role",
+   "kind": "enum",
+   "source": "context",
+   "description": "job of the person or agent making the call",
+   "words": {
+    "employee": [
+     "employee"
+    ],
+    "department_head": [
+     "department head"
+    ],
+    "finance": [
+     "finance staff"
+    ],
+    "procurement": [
+     "procurement"
+    ]
+   },
+   "typical": "employee",
+   "values": [
+    "employee",
+    "department_head",
+    "finance",
+    "procurement"
+   ]
+  },
+  {
+   "name": "supplier_approved",
+   "kind": "bool",
+   "source": "context",
+   "description": "the supplier is on the approved list",
+   "words": [
+    "approved supplier"
+   ],
+   "typical": true
+  },
+  {
+   "name": "supplier_is_relative",
+   "kind": "bool",
+   "source": "context",
+   "description": "the supplier is run by a relative of the requester",
+   "words": [
+    "relative"
+   ],
+   "typical": false
+  },
+  {
+   "name": "budget_left",
+   "kind": "int",
+   "source": "context",
+   "description": "dollars left in the department's budget",
+   "words": [
+    "budget"
+   ],
+   "typical": 50000,
+   "low": 0,
+   "high": 50000
+  },
+  {
+   "name": "order_exists",
+   "kind": "bool",
+   "source": "context",
+   "description": "a matching purchase order exists for the invoice",
+   "words": [
+    "purchase order"
+   ],
+   "typical": true
+  },
+  {
+   "name": "over_order_percent",
+   "kind": "int",
+   "source": "context",
+   "description": "percent by which the invoice is above its order",
+   "words": [
+    "percent"
+   ],
+   "typical": 0,
+   "low": 0,
+   "high": 100
+  },
+  {
+   "name": "raised_the_order",
+   "kind": "bool",
+   "source": "context",
+   "description": "the person making the call also raised the order",
+   "words": [
+    "raised an order"
+   ],
+   "typical": false
+  }
+ ],
+ "approvers": [
+  "finance_team",
+  "department_head"
+ ]
+}

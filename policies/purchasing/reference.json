@@ -1,0 +1,495 @@
+[
+ {
+  "sentence": 1,
+  "status": "cannot_enforce",
+  "why": "background",
+  "accepted": []
+ },
+ {
+  "sentence": 2,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "employee"
+      },
+      {
+       "field": "amount",
+       "op": "<",
+       "value": 1000
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 3,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "department_head"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 10000
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 4,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 10000
+      }
+     ],
+     "unless": [],
+     "approver": "finance_team"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 5,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "supplier_approved",
+       "op": "==",
+       "value": false
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 6,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">=",
+       "value": 5000
+      },
+      {
+       "field": "quotes",
+       "op": "<",
+       "value": 3
+      }
+     ],
+     "unless": [
+      {
+       "field": "category",
+       "op": "==",
+       "value": "software"
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 7,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "category",
+       "op": "==",
+       "value": "gifts"
+      },
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 75
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 8,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "department_head"
+      },
+      {
+       "field": "category",
+       "op": "==",
+       "value": "gifts"
+      },
+      {
+       "field": "amount",
+       "op": ">=",
+       "value": 80
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 100
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 9,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "employee"
+      },
+      {
+       "field": "category",
+       "op": "==",
+       "value": "travel"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 2500
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 10,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "category",
+       "op": "==",
+       "value": "travel"
+      },
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 2000
+      }
+     ],
+     "unless": [],
+     "approver": "department_head"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 11,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "category",
+       "op": "==",
+       "value": "consulting"
+      }
+     ],
+     "unless": [],
+     "approver": "finance_team"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 12,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": "budget_left"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 13,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "create_order"
+     ],
+     "when": [
+      {
+       "field": "supplier_is_relative",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 14,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "pay_invoice"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "finance"
+      },
+      {
+       "field": "order_exists",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 15,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "pay_invoice"
+     ],
+     "when": [
+      {
+       "field": "order_exists",
+       "op": "==",
+       "value": false
+      }
+     ],
+     "unless": [
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 200
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 16,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "pay_invoice"
+     ],
+     "when": [
+      {
+       "field": "over_order_percent",
+       "op": ">",
+       "value": 5
+      }
+     ],
+     "unless": [],
+     "approver": "department_head"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 17,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "pay_invoice"
+     ],
+     "when": [
+      {
+       "field": "raised_the_order",
+       "op": "==",
+       "value": true
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 18,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "add_supplier"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "procurement"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 19,
+  "status": "cannot_enforce",
+  "why": "vague",
+  "accepted": []
+ },
+ {
+  "sentence": 20,
+  "status": "cannot_enforce",
+  "why": "missing_data",
+  "accepted": []
+ }
+]

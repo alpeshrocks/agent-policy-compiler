@@ -1,0 +1,133 @@
+{
+ "name": "dev_travel",
+ "title": "Travel and expenses",
+ "tools": [
+  {
+   "name": "book_trip",
+   "description": "book travel",
+   "words": [
+    "trip",
+    "trips",
+    "flight",
+    "business class"
+   ]
+  },
+  {
+   "name": "claim_expense",
+   "description": "ask for money back for an expense",
+   "words": [
+    "expense",
+    "expenses",
+    "claim",
+    "claims"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "name": "amount",
+   "kind": "int",
+   "source": "call",
+   "description": "cost of the trip or expense in whole dollars",
+   "words": [
+    "amount",
+    "costing"
+   ],
+   "typical": 50,
+   "low": 1,
+   "high": 10000
+  },
+  {
+   "name": "cabin",
+   "kind": "enum",
+   "source": "call",
+   "description": "cabin class of the flight",
+   "words": {
+    "economy": [
+     "economy"
+    ],
+    "business": [
+     "business class"
+    ]
+   },
+   "typical": "economy",
+   "values": [
+    "economy",
+    "business"
+   ]
+  },
+  {
+   "name": "flight_hours",
+   "kind": "int",
+   "source": "call",
+   "description": "length of the flight in whole hours",
+   "words": [
+    "hours"
+   ],
+   "typical": 2,
+   "low": 1,
+   "high": 20
+  },
+  {
+   "name": "has_receipt",
+   "kind": "bool",
+   "source": "call",
+   "description": "a receipt is attached",
+   "words": [
+    "receipt"
+   ],
+   "typical": true
+  },
+  {
+   "name": "role",
+   "kind": "enum",
+   "source": "context",
+   "description": "job of the person or agent making the call",
+   "words": {
+    "employee": [
+     "employee"
+    ],
+    "manager": [
+     "manager"
+    ],
+    "director": [
+     "director"
+    ]
+   },
+   "typical": "employee",
+   "values": [
+    "employee",
+    "manager",
+    "director"
+   ]
+  },
+  {
+   "name": "days_since_expense",
+   "kind": "int",
+   "source": "context",
+   "description": "whole days since the money was spent",
+   "words": [
+    "days"
+   ],
+   "typical": 5,
+   "low": 0,
+   "high": 400
+  },
+  {
+   "name": "trip_budget_left",
+   "kind": "int",
+   "source": "context",
+   "description": "dollars left in the trip budget",
+   "words": [
+    "budget"
+   ],
+   "typical": 10000,
+   "low": 0,
+   "high": 10000
+  }
+ ],
+ "approvers": [
+  "director",
+  "manager"
+ ]
+}

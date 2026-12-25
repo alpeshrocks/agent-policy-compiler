@@ -1,0 +1,180 @@
+{
+ "name": "data_access",
+ "title": "Data access",
+ "tools": [
+  {
+   "name": "read_records",
+   "description": "look at records inside company systems",
+   "words": [
+    "read",
+    "reads",
+    "access"
+   ]
+  },
+  {
+   "name": "export_records",
+   "description": "copy records out of the source system",
+   "words": [
+    "export",
+    "exports",
+    "sent"
+   ]
+  },
+  {
+   "name": "delete_records",
+   "description": "permanently remove records",
+   "words": [
+    "delete",
+    "deleted"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "name": "dataset",
+   "kind": "enum",
+   "source": "call",
+   "description": "which data is touched",
+   "words": {
+    "web_analytics": [
+     "web analytics"
+    ],
+    "customer_contacts": [
+     "customer contacts"
+    ],
+    "payment_data": [
+     "payment data"
+    ],
+    "health_data": [
+     "health data"
+    ]
+   },
+   "typical": "web_analytics",
+   "values": [
+    "web_analytics",
+    "customer_contacts",
+    "payment_data",
+    "health_data"
+   ]
+  },
+  {
+   "name": "row_count",
+   "kind": "int",
+   "source": "call",
+   "description": "number of rows touched",
+   "words": [
+    "rows"
+   ],
+   "typical": 200,
+   "low": 1,
+   "high": 200000
+  },
+  {
+   "name": "destination",
+   "kind": "enum",
+   "source": "call",
+   "description": "where the data goes",
+   "words": {
+    "internal": [
+     "internal"
+    ],
+    "outside_partner": [
+     "outside partner"
+    ],
+    "personal_device": [
+     "personal device"
+    ]
+   },
+   "typical": "internal",
+   "values": [
+    "internal",
+    "outside_partner",
+    "personal_device"
+   ]
+  },
+  {
+   "name": "names_masked",
+   "kind": "bool",
+   "source": "call",
+   "description": "names in the data are masked",
+   "words": [
+    "masked"
+   ],
+   "typical": false
+  },
+  {
+   "name": "role",
+   "kind": "enum",
+   "source": "context",
+   "description": "job of the person or agent making the call",
+   "words": {
+    "analyst": [
+     "analyst"
+    ],
+    "engineer": [
+     "engineer"
+    ],
+    "support": [
+     "support staff"
+    ],
+    "contractor": [
+     "contractor"
+    ]
+   },
+   "typical": "engineer",
+   "values": [
+    "analyst",
+    "engineer",
+    "support",
+    "contractor"
+   ]
+  },
+  {
+   "name": "hour",
+   "kind": "int",
+   "source": "context",
+   "description": "hour of the day, 0 to 23, minutes dropped (17 covers 17:00 to 17:59)",
+   "words": [
+    ":00"
+   ],
+   "typical": 11,
+   "low": 0,
+   "high": 23
+  },
+  {
+   "name": "training_age_days",
+   "kind": "int",
+   "source": "context",
+   "description": "days since the person last completed privacy training",
+   "words": [
+    "days"
+   ],
+   "typical": 30,
+   "low": 0,
+   "high": 1000
+  },
+  {
+   "name": "open_ticket",
+   "kind": "bool",
+   "source": "context",
+   "description": "the person has an open ticket for this customer",
+   "words": [
+    "open ticket"
+   ],
+   "typical": false
+  },
+  {
+   "name": "legal_hold",
+   "kind": "bool",
+   "source": "context",
+   "description": "the data is under a legal hold",
+   "words": [
+    "legal hold"
+   ],
+   "typical": false
+  }
+ ],
+ "approvers": [
+  "data_protection_officer"
+ ]
+}

@@ -1,0 +1,266 @@
+[
+ {
+  "sentence": 1,
+  "status": "cannot_enforce",
+  "why": "background",
+  "accepted": []
+ },
+ {
+  "sentence": 2,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "book_trip"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "employee"
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 800
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 3,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "book_trip"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 3000
+      }
+     ],
+     "unless": [],
+     "approver": "director"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 4,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "book_trip"
+     ],
+     "when": [
+      {
+       "field": "cabin",
+       "op": "==",
+       "value": "business"
+      }
+     ],
+     "unless": [
+      {
+       "field": "flight_hours",
+       "op": ">",
+       "value": 8
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 5,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "book_trip"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "==",
+       "value": "manager"
+      },
+      {
+       "field": "amount",
+       "op": "<",
+       "value": 2000
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 6,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "allow",
+     "tools": [
+      "claim_expense"
+     ],
+     "when": [
+      {
+       "field": "role",
+       "op": "in",
+       "value": [
+        "employee",
+        "manager"
+       ]
+      },
+      {
+       "field": "amount",
+       "op": "<=",
+       "value": 60
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 7,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "needs_approval",
+     "tools": [
+      "claim_expense"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": 60
+      }
+     ],
+     "unless": [],
+     "approver": "manager"
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 8,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "claim_expense"
+     ],
+     "when": [
+      {
+       "field": "has_receipt",
+       "op": "==",
+       "value": false
+      }
+     ],
+     "unless": [
+      {
+       "field": "amount",
+       "op": "<",
+       "value": 20
+      }
+     ],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 9,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "claim_expense"
+     ],
+     "when": [
+      {
+       "field": "days_since_expense",
+       "op": ">",
+       "value": 45
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ },
+ {
+  "sentence": 10,
+  "status": "cannot_enforce",
+  "why": "missing_data",
+  "accepted": []
+ },
+ {
+  "sentence": 11,
+  "status": "cannot_enforce",
+  "why": "vague",
+  "accepted": []
+ },
+ {
+  "sentence": 12,
+  "status": "rules",
+  "why": null,
+  "accepted": [
+   [
+    {
+     "effect": "deny",
+     "tools": [
+      "claim_expense"
+     ],
+     "when": [
+      {
+       "field": "amount",
+       "op": ">",
+       "value": "trip_budget_left"
+      }
+     ],
+     "unless": [],
+     "approver": null
+    }
+   ]
+  ]
+ }
+]
