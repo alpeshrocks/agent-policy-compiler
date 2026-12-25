@@ -1,4 +1,4 @@
-# prose-to-policy
+# agent-policy-compiler
 
 Turns a written company policy into rules that a server enforces on an AI agent's tool calls, and measures how often the translation is wrong.
 
